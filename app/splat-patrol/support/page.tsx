@@ -30,6 +30,10 @@ const FAQ: { q: string; a: string }[] = [
     a: "One level a day, the same for every player, played with the same upgrades and two of each item instead of your own. You can play it as often as you like and your best score of the day counts. A new one starts at midnight UTC.",
   },
   {
+    q: "What is Last Stand?",
+    a: "A swarm with no end: tap Last Stand on the title screen and hold out as long as you can. A new wave lands every 15 seconds whether or not the last one is cleared, the bug families mix, and every fifth wave brings a boss. Everyone plays with the same upgrades and one of each item instead of their own. Bugs pay no coins here; you earn coins for each full minute you last. The run ends when the treasure is eaten, and your longest time goes on the Last Stand leaderboard.",
+  },
+  {
     q: "How do I get on the leaderboards?",
     a: "Sign in to Game Center in the Settings app on your device. The game never asks at launch; tap the list button on the title screen to open the leaderboards, or the trophy button for your trophies. Trophies you earn while signed out are sent the next time you are signed in.",
   },
