@@ -1,6 +1,11 @@
 /// What shipped across the studio, newest first.
 const CHANGELOG = [
   {
+    date: "Dec 2026",
+    title: "Vanishcubes · Product page",
+    body: "Vanishcubes gets a page of its own, in the game's look: its App Store screenshots, how it plays, the three boards, the music that vanishes with the cubes, and the Game Center leaderboards.",
+  },
+  {
     date: "Nov 2026",
     title: "Vanishcubes · On the App Store",
     body: "A memory game for iPhone and iPad, played on a board that disappears, joins Rioa. Watch the pattern, tap it back, and keep going as the cubes fade to black, on three boards with Game Center leaderboards. Free, with no ads and no in-app purchases.",

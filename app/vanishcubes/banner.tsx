@@ -2,20 +2,19 @@ import { Cube } from "./cube";
 import { VANISH, VANISH_CURVE, WORDMARK_CUBES } from "./site";
 
 /// The game in one line: a cube as it stands in rounds 1 to 5, a fifth fainter each time, and then
-/// the round where nothing is drawn at all. Purely decorative.
-function VanishStrip({ className = "" }: { className?: string }) {
+/// the round where nothing is drawn at all. Purely decorative. `compact` is for inside a card, where
+/// phones have less room across: all of them then get the cells of the narrowest.
+export function VanishStrip({ className = "", compact = false }: { className?: string; compact?: boolean }) {
+  const cell = compact ? "w-10 sm:w-16" : "w-12 max-[374px]:w-10 sm:w-16";
+  const cube = compact ? "w-10 h-10 sm:w-16 sm:h-16" : "w-12 h-12 max-[374px]:w-10 max-[374px]:h-10 sm:w-16 sm:h-16";
   return (
     // Pulled left by the margin a cube keeps inside its cell, so the first one lines up with the type.
     <div aria-hidden="true" className={`flex -ml-1 sm:-ml-[5.5px] ${className}`}>
       {VANISH_CURVE.map((opacity, index) => (
         // On the narrowest phones the cells give a little, and the last label, which is wider
         // than its cell, is left out.
-        <div key={index} className="w-12 max-[374px]:w-10 sm:w-16 shrink-0">
-          <Cube
-            color={WORDMARK_CUBES[index % WORDMARK_CUBES.length]}
-            opacity={opacity}
-            className="w-12 h-12 max-[374px]:w-10 max-[374px]:h-10 sm:w-16 sm:h-16"
-          />
+        <div key={index} className={`${cell} shrink-0`}>
+          <Cube color={WORDMARK_CUBES[index % WORDMARK_CUBES.length]} opacity={opacity} className={cube} />
           <span
             className={`vanish-caption block mt-1.5 pl-1 sm:pl-[5.5px] text-[11px] whitespace-nowrap text-vanish-secondary ${
               opacity > 0 ? "" : "max-[374px]:hidden"

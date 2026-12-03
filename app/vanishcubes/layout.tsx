@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     siteName: VANISH.name,
     title: VANISH.name,
     description: VANISH.description,
+    url: "/vanishcubes",
   },
 };
 
@@ -26,8 +27,9 @@ export const viewport: Viewport = {
 };
 
 /// Vanishcubes' pages wear the game's look, not Rioa's: plaster on true black, the game's own
-/// typeface and its wordmark, with Rioa credited in the footer. There is no /vanishcubes page yet,
-/// so nothing here links to one: the wordmark is not a link.
+/// typeface and its wordmark, with Rioa credited in the footer. The header and footer keep to the
+/// column the support and privacy pages are read in; on the product page they open out to its
+/// width, and the header leaves the line under the name to the hero (`vanish-bar` in globals.css).
 export default function VanishcubesLayout({
   children,
 }: {
@@ -41,20 +43,25 @@ export default function VanishcubesLayout({
       className={`vanish-page ${tomorrow.variable} min-h-screen flex flex-col bg-vanish-black text-vanish-plaster font-vanish-sans`}
     >
       <header className="border-b border-vanish-plaster/10">
-        <div className="max-w-[39rem] mx-auto px-6 pt-4 pb-6">
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+        {/* On phones the three links do not fit beside the name, so they go under the line. */}
+        <div className="vanish-bar mx-auto px-6 pt-4 pb-1 sm:pb-4 flex flex-wrap items-center justify-between gap-x-4">
+          <Link href="/vanishcubes" aria-label={`${VANISH.name} home`} className="inline-flex items-center min-h-11">
             <Wordmark className="text-xl sm:text-[26px]" />
-            <nav aria-label={VANISH.name} className="flex items-center gap-x-4 sm:gap-x-7">
-              <Link href="/vanishcubes/support" className={navLink}>Support</Link>
-              <Link href="/vanishcubes/privacy" className={navLink}>Privacy</Link>
-            </nav>
-          </div>
-          <Tagline className="mt-1.5" />
+          </Link>
+          <nav
+            aria-label={VANISH.name}
+            className="order-last w-full sm:order-none sm:w-auto flex items-center gap-x-6 sm:gap-x-7"
+          >
+            <Link href="/vanishcubes#play" className={navLink}>How it plays</Link>
+            <Link href="/vanishcubes/support" className={navLink}>Support</Link>
+            <Link href="/vanishcubes/privacy" className={navLink}>Privacy</Link>
+          </nav>
+          <Tagline className="vanish-bar-line w-full mt-1.5 mb-2" />
         </div>
       </header>
       <main className="grow">{children}</main>
       <footer className="border-t border-vanish-plaster/10">
-        <div className="max-w-[39rem] mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-1 text-base text-vanish-plaster/80">
+        <div className="vanish-bar mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-1 text-base text-vanish-plaster/80">
           <span>
             {VANISH.name} is made by{" "}
             <Link href="/" className="vanish-link">

@@ -39,15 +39,16 @@ const PORTFOLIO = [
   {
     title: "Vanishcubes",
     image: "/assets/vanishcubes.png",
-    /// No product page yet, so the one link goes to the App Store.
-    url: VANISH.appStoreUrl,
+    url: "/vanishcubes",
     description: "A memory game on a board that disappears",
     category: "mobile",
     kind: "Mobile game",
     platforms: "iOS · iPadOS",
     status: "live",
     statusLabel: "On the App Store · Free",
-    cta: "App Store",
+    cta: "Details",
+    storeUrl: VANISH.appStoreUrl,
+    storeCta: "App Store",
   },
   {
     title: "Sonr",
