@@ -173,3 +173,109 @@ body:has(.vanish-page) {
   outline-offset: 3px;
   border-radius: 4px;
 }
+
+/* The header and footer keep to the column the support and privacy pages are read in. On the
+   product page, whose hero is marked vanish-hero, they open out to the page's width, and the header
+   leaves the line under the name to the hero, which sets it at full size. */
+.vanish-bar {
+  max-width: 39rem;
+}
+
+.vanish-page:has(.vanish-hero) .vanish-bar {
+  max-width: 64rem;
+}
+
+.vanish-page:has(.vanish-hero) .vanish-bar-line {
+  display: none;
+}
+
+/* A cue, as it stands above the board: WATCH, REPEAT. Tomorrow Bold, tracked wide. */
+.vanish-cue {
+  font-family: var(--font-vanish-display), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+
+/* The main button, as the game's PLAY: plaster with a black label and the cube's corners. Its light
+   is borrowed, as the menu's is, from the cube that lit last: the S of the name, violet. It is
+   strongest at the button's edge and gone 22px out, like the game's halo. The label shrinks to fit
+   a phone, and its indent balances the tracking after the last letter, so it is centered by its ink. */
+.vanish-btn {
+  --halo: 0.6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 0 1rem;
+  border-radius: 14px;
+  font-family: var(--font-vanish-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(11px, 3.8vw, 16px);
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #000;
+  background-color: #f5f3ee;
+  box-shadow: 0 0 8px 1px rgb(176 139 255 / var(--halo)), 0 0 20px 2px rgb(176 139 255 / var(--halo));
+  transition: transform 0.08s ease-out, box-shadow 0.15s ease-out;
+}
+
+@media (min-width: 640px) {
+  .vanish-btn {
+    padding: 0 1.75rem;
+  }
+}
+
+.vanish-btn:hover {
+  --halo: 0.8;
+}
+
+.vanish-btn:active {
+  --halo: 0.4;
+}
+
+/* The quiet button: an outline and a small label. */
+.vanish-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border: 1px solid rgb(245 243 238 / 0.2);
+  border-radius: 12px;
+  font-family: var(--font-vanish-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-indent: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #f5f3ee;
+  transition: transform 0.08s ease-out, border-color 0.15s ease-out, background-color 0.08s ease-out;
+}
+
+.vanish-btn-ghost:hover {
+  border-color: rgb(245 243 238 / 0.4);
+}
+
+.vanish-btn-ghost:active {
+  background-color: rgb(245 243 238 / 0.2);
+}
+
+/* Buttons press to 0.97, as the game's do. */
+@media (prefers-reduced-motion: no-preference) {
+  .vanish-btn:active,
+  .vanish-btn-ghost:active {
+    transform: scale(0.97);
+  }
+}
+
+.vanish-page a.vanish-btn:focus-visible {
+  border-radius: 14px;
+}
+
+.vanish-page a.vanish-btn-ghost:focus-visible {
+  border-radius: 12px;
+}
