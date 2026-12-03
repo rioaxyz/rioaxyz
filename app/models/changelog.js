@@ -2,6 +2,16 @@
 const CHANGELOG = [
   {
     date: "Nov 2026",
+    title: "Vanishcubes · On the App Store",
+    body: "A memory game for iPhone and iPad, played on a board that disappears, joins Rioa. Watch the pattern, tap it back, and keep going as the cubes fade to black, on three boards with Game Center leaderboards. Free, with no ads and no in-app purchases.",
+  },
+  {
+    date: "Nov 2026",
+    title: "Splat Patrol · On the App Store",
+    body: "Splat Patrol is out for iPhone and iPad: eleven swarms and eleven bosses, a Daily Swarm, and Last Stand, the endless swarm. Free to play, with Game Center leaderboards and 31 trophies.",
+  },
+  {
+    date: "Nov 2026",
     title: "Splat Patrol · Product pages",
     body: "A bug-smashing game for iPhone and iPad joins Rioa, with product, support and privacy pages in its own look ahead of the App Store launch.",
   },

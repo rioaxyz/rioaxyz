@@ -4,8 +4,8 @@ export const SPLAT = {
   tagline: "Smash the swarm. Save the snacks.",
   description:
     "A bug-smashing game for iPhone and iPad. Swarms pour down the screen toward your treasure; tap them flat, chain combos, and take down eleven bosses.",
-  /// The App Store page. Empty until the game is live, which shows "coming soon" instead of a button.
-  appStoreUrl: "",
+  /// The App Store page. Empty would show coming soon instead of a button.
+  appStoreUrl: "https://apps.apple.com/app/splat-patrol/id6834107582",
   supportEmail: "hello@rioa.xyz",
   privacyEffectiveDate: "November 12, 2026",
 };

@@ -5,6 +5,8 @@ export const VANISH = {
   tagline: ["The pattern stays.", "The cubes don’t."],
   description:
     "A memory game for iPhone and iPad, played on a board that disappears. Watch the pattern, tap it back, and keep going as the cubes fade to black.",
+  /// The App Store page.
+  appStoreUrl: "https://apps.apple.com/app/vanishcubes-memory-game/id6835246257",
   supportEmail: "hello@rioa.xyz",
   privacyEffectiveDate: "November 17, 2026",
 };

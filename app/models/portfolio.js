@@ -4,6 +4,8 @@
 /// status: "live" | "soon"
 /// storeUrl, storeCta: an optional second link, to where the product is sold
 import { ALLOWANCE_JAR } from "../(rioa)/allowance-jar/site";
+import { SPLAT } from "../splat-patrol/site";
+import { VANISH } from "../vanishcubes/site";
 
 const PORTFOLIO = [
   {
@@ -28,9 +30,24 @@ const PORTFOLIO = [
     category: "mobile",
     kind: "Mobile game",
     platforms: "iOS · iPadOS",
-    status: "soon",
-    statusLabel: "Coming soon",
+    status: "live",
+    statusLabel: "On the App Store · Free",
     cta: "Details",
+    storeUrl: SPLAT.appStoreUrl,
+    storeCta: "App Store",
+  },
+  {
+    title: "Vanishcubes",
+    image: "/assets/vanishcubes.png",
+    /// No product page yet, so the one link goes to the App Store.
+    url: VANISH.appStoreUrl,
+    description: "A memory game on a board that disappears",
+    category: "mobile",
+    kind: "Mobile game",
+    platforms: "iOS · iPadOS",
+    status: "live",
+    statusLabel: "On the App Store · Free",
+    cta: "App Store",
   },
   {
     title: "Sonr",
