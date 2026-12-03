@@ -205,7 +205,7 @@ export default function SplatPatrolPage() {
         </div>
       </section>
 
-      {/* Daily Swarm and Game Center */}
+      {/* Daily Swarm, Game Center and Last Stand */}
       <section className="bg-splat-ink border-b-4 border-splat-outline">
         <div className="max-w-6xl mx-auto px-6 py-24 grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="rounded-[30px] bg-gradient-to-b from-splat-grape to-[#5b3aa8] border-4 border-splat-outline overflow-hidden shadow-[0_10px_0_rgba(0,0,0,0.4)]">
@@ -229,8 +229,8 @@ export default function SplatPatrolPage() {
           <div className="rounded-[30px] bg-splat-moss border-4 border-splat-outline p-8 shadow-[0_10px_0_rgba(0,0,0,0.4)] flex flex-col">
             <h2 className="splat-title text-4xl text-splat-honey">Game Center</h2>
             <ul className="mt-5 space-y-3 text-lg leading-relaxed font-semibold text-splat-cream">
-              <li>Leaderboards for every level, your longest combo and your total score.</li>
-              <li>26 trophies, from your first splat to all 33 stars.</li>
+              <li>Leaderboards for every level, the Daily Swarm, Last Stand, your longest combo and your total score.</li>
+              <li>31 trophies, from your first splat to all 33 stars.</li>
               <li>See which friend is just ahead of you, then challenge them.</li>
             </ul>
             <ul className="mt-8 grid grid-cols-4 gap-4" aria-label="Some of the trophies">
@@ -247,6 +247,15 @@ export default function SplatPatrolPage() {
                 </li>
               ))}
             </ul>
+          </div>
+          <div className="lg:col-span-2 rounded-[30px] bg-splat-bark border-4 border-splat-outline p-8 shadow-[0_10px_0_rgba(0,0,0,0.4)] flex flex-wrap items-center gap-x-10 gap-y-4">
+            <h2 className="splat-title text-4xl text-splat-honey">Last Stand</h2>
+            <p className="flex-[1_1_420px] text-lg leading-relaxed font-semibold text-splat-cream">
+              A swarm with no end. Everyone starts with the same kit, a new
+              wave lands every 15 seconds, the bug families mix, and every
+              fifth wave brings a boss. The longest stand tops the
+              leaderboard.
+            </p>
           </div>
         </div>
       </section>
