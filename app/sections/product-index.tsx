@@ -46,7 +46,10 @@ export const ProductIndex = () => {
             {PORTFOLIO.length} entries · updated as things ship
           </p>
         </div>
-        <div className="overflow-x-auto bg-white border border-line-strong rounded-2xl">
+        {/* `relative` holds the last header's screen-reader label in this scrolling box. Without
+            it the label belongs to the page, and from the far end of the table it lets the whole
+            page scroll sideways on every screen narrower than the table. */}
+        <div className="relative overflow-x-auto bg-white border border-line-strong rounded-2xl">
           <table className="w-full min-w-[760px] border-collapse text-[15px]">
             <thead>
               <tr className="text-left font-mono text-xs text-ink-subtle">
