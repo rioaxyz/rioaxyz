@@ -57,8 +57,10 @@ const EDGES = `M${LEFT} ${TOP}H${RIGHT}V${BOTTOM}`;
 /// One cube at rest, drawn as the game's CubeView draws it: the front shades from its color to 16%
 /// toward black, the top is 36% toward white and the right side 45% toward black, with a faint
 /// glint on the front's top and right edges. A cube at rest has no glow and no shadow, and at an
-/// opacity of 0 nothing of it is drawn at all. Purely decorative; size it with `className`.
-export function Cube({ color, opacity = 1, className = "" }: { color: string; opacity?: number; className?: string }) {
+/// opacity of 0 nothing of it is drawn at all. Purely decorative. It has no size of its own, and
+/// browsers do not agree on what a drawing without one gets: in a board, Chrome makes it as wide
+/// as its cell and Safari as wide as the whole board. So `className` has to set a width.
+export function Cube({ color, opacity = 1, className }: { color: string; opacity?: number; className: string }) {
   const id = useId();
   if (opacity <= 0) return <span aria-hidden="true" className={`block ${className}`} />;
   return (
@@ -82,7 +84,8 @@ export function Cube({ color, opacity = 1, className = "" }: { color: string; op
   );
 }
 
-/// A small board in a mode's own colors, like the ones on the game's title screen.
+/// A small board in a mode's own colors, like the ones on the game's title screen. It is as wide
+/// as the box it is in unless `className` says otherwise, and each cube is as wide as its cell.
 export function MiniBoard({ side, colors, className = "" }: { side: number; colors: string[]; className?: string }) {
   return (
     <div
@@ -91,7 +94,7 @@ export function MiniBoard({ side, colors, className = "" }: { side: number; colo
       style={{ gridTemplateColumns: `repeat(${side}, minmax(0, 1fr))` }}
     >
       {colors.map((color, index) => (
-        <Cube key={index} color={color} />
+        <Cube key={index} color={color} className="w-full h-auto" />
       ))}
     </div>
   );
